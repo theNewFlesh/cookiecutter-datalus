@@ -335,9 +335,9 @@ def start():
                     -p {repo}
                     --env-file {repo_path}/docker/config/dev-env
                     -f {repo_path}/docker/docker-compose.yml
+                    up
                     --no-build
-                    --detach
-                    up;
+                    --detach;
                 cd ..;
             fi
         '''),
