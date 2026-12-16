@@ -223,6 +223,9 @@ RUN echo "\n${CYAN}INSTALL OPENEXR${CLEAR}"; \
 USER ubuntu
 WORKDIR /home/ubuntu
 
+RUN echo "\n${CYAN}INSTALL CLAUDE CODE${CLEAR}"; \
+    curl -fsSL https://claude.ai/install.sh | bash
+
 # install dev dependencies
 RUN echo "\n${CYAN}INSTALL DEV DEPENDENCIES${CLEAR}"; \
     curl -sSL \
@@ -331,7 +334,9 @@ RUN echo "\n${CYAN}REMOVE DIRECTORIES${CLEAR}"; \
 
 ENV REPO='{{cc.repo}}'
 ENV PYTHONPATH="/home/ubuntu/$REPO/python:/home/ubuntu/.local/lib"
-ENV PYTHONPYCACHEPREFIX="/home/ubuntu/.python_cache"
+ENV PYTHONPYCACHEPREFIX="/home/ubuntu/.cache/python"
+ENV RUFF_CACHE_DIR="/home/ubuntu/.cache/ruff"
+ENV MYPY_CACHE_DIR="/home/ubuntu/.cache/mypy"
 ENV HOME="/home/ubuntu"
 ENV JUPYTER_RUNTIME_DIR="/tmp/jupyter_runtime"
 
