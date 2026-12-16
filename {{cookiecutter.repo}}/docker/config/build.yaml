@@ -14,15 +14,15 @@ source_rules:
 rename_rules:
   - regex: "/home/ubuntu/{{cc.repo}}"
     replace: "/home/ubuntu/build/repo"
-  - regex: ".*/resources"
+  - regex: "/home/ubuntu/build/repo/resources"
     replace: "/home/ubuntu/build/resources"
-  - regex: "/python|/docker|/config"
-    replace: ""
+  - regex: "/(python|docker|config)/"
+    replace: "/"
   - regex: "prod.lock"
     replace: "pdm.lock"
 group_rules:
   - name: test
-    regex: "(__init__|_test)\\.py$|resources|\\.lock$"
+    regex: "(_test|test_base)\\.py$|/test/|\\.lock$"
   - name: prod
     regex: "__init__\\.py$"
 line_rules:
