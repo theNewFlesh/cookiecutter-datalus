@@ -22,9 +22,12 @@ services:
 {%- endif %}
     volumes:
       - ../:/home/ubuntu/{{cc.repo}}
-      - ~/.ssh:/home/ubuntu/.ssh:ro
       - ./config/jupyter:/home/ubuntu/.jupyter
       - ./config/zshrc:/home/ubuntu/.zshrc
+      - ${HOST_SSH_DIR:-~/.ssh}:/home/ubuntu/.ssh:ro
+      - ${HOST_CLAUDE_CONFIG_DIR:-~/.claude}:/home/ubuntu/.claude
+      - ${HOST_CODEX_CONFIG_DIR:-~/.codex}:/home/ubuntu/.codex
+      - vscode:/vscode
 {%- if cc.repo_type == 'dash' %}
       - ../artifacts:/tmp/dash_artifacts
 {%- endif %}
@@ -41,6 +44,9 @@ services:
     #           count: 1
     #           capabilities: [gpu]
 {%- endif %}
+volumes:
+  vscode:
+    name: vscode
 {%- if cc.include_secret_env == 'yes' %}
 secrets:
   secret-env:
