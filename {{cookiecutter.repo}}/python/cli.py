@@ -23,6 +23,8 @@ DOCKER_REGISTRY = '{{ cc.git_user | lower }}/' + REPO
 PLATFORM = os.environ.get('DOCKER_DEFAULT_PLATFORM', 'linux/{{ cc.architecture }}')
 USER = 'ubuntu:ubuntu'
 PORT = 8080
+UID = 1000
+GID = 1000
 # ------------------------------------------------------------------------------
 
 '''
@@ -255,6 +257,8 @@ def resolve(commands):
         platform=PLATFORM,
         arch_1=arch_1,
         arch_2=arch_2,
+        uid=UID,
+        gid=GID,
         pythonpath='{PYTHONPATH}',
         repo_path=REPO_PATH,
         repo=REPO,
@@ -329,9 +333,11 @@ def start():
                 then cd docker;
                 docker compose
                     -p {repo}
-                    -f {repo_path}/docker/docker-compose.yml up
+                    --env-file {repo_path}/docker/config/dev-env
+                    -f {repo_path}/docker/docker-compose.yml
                     --no-build
-                    --detach;
+                    --detach
+                    up;
                 cd ..;
             fi
         '''),
@@ -349,6 +355,7 @@ def stop():
         cd docker;
         docker compose
             -p {repo}
+            --env-file {repo_path}/docker/config/dev-env
             -f {repo_path}/docker/docker-compose.yml
             down;
         cd ..
@@ -444,6 +451,8 @@ def build_dev_command(use_cache=True):
             --build-arg BUILDKIT_INLINE_CACHE=1
             --build-arg ARCH_1={arch_1}
             --build-arg ARCH_2={arch_2}
+            --build-arg UID_={uid}
+            --build-arg GID_={gid}
 {%- endraw %}
 {%- if cc.include_secret_env == 'yes' %}
             --secret id=secret-env,src=config/secret-env
@@ -661,6 +670,7 @@ def restart_command():
             cd docker;
             docker compose
                 -p {repo}
+                --env-file {repo_path}/docker/config/dev-env
                 -f {repo_path}/docker/docker-compose.yml
                 restart;
             cd ..
