@@ -1,2 +1,8 @@
+CLAUDE_CONFIG_DIR="/home/ubuntu/.claude"
+CODEX_HOME="/home/ubuntu/.codex"
 FLASK_DEBUG=1
+HOST_CLAUDE_CONFIG_DIR="~/.claude"
+HOST_CODEX_CONFIG_DIR="~/.codex"
+HOST_DOCUMENTS_DIR="~/Documents"
+HOST_SSH_DIR="~/.ssh"
 SKIP_S6_SERVICE=true
