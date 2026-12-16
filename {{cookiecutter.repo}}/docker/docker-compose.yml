@@ -46,9 +46,11 @@ services:
     #           count: 1
     #           capabilities: [gpu]
 {%- endif %}
+{%- if cc.include_vscode_volume == "yes" %}
 volumes:
   vscode:
     name: vscode
+{%- endif %}
 {%- if cc.include_secret_env == 'yes' %}
 secrets:
   secret-env:

@@ -12,6 +12,7 @@ default_context:
   include_pypi_badges: "yes"
   include_secret_env: "yes"
   include_vscode_server: "yes"
+  include_vscode_volume: "yes"
   port_prefix: 99
   git_user: theNewFlesh
   git_host: github
