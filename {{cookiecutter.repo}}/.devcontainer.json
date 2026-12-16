@@ -35,12 +35,10 @@
 {%- if cc.git_host == 'github' %}
                 "github.vscode-github-actions",
 {%- endif %}
-                "hbenl.vscode-test-explorer",
                 "hediet.vscode-drawio",
                 "ibm.output-colorizer",
                 "janisdd.vscode-edit-csv",
                 "konstantin.wrapselection",
-                "littlefoxteam.vscode-python-test-adapter",
                 "magicstack.magicpython",
                 "matangover.mypy",
                 "mhutchie.git-graph",
@@ -49,7 +47,6 @@
                 "ms-python.vscode-pylance",
                 "ms-vscode-remote.remote-containers",
                 "ms-vscode.sublime-keybindings",
-                "ms-vscode.test-adapter-converter",
                 "ohmnivore.twospacefourspace",
                 "sanaajani.taskrunnercode",
                 "shd101wyy.markdown-preview-enhanced",
