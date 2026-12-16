@@ -222,9 +222,12 @@ RUN echo "\n${CYAN}INSTALL OPENEXR${CLEAR}"; \
 
 USER ubuntu
 WORKDIR /home/ubuntu
+{%- if cc.include_ai == "yes" %}
 
+# install claude code
 RUN echo "\n${CYAN}INSTALL CLAUDE CODE${CLEAR}"; \
     curl -fsSL https://claude.ai/install.sh | bash
+{%- endif %}
 
 # install dev dependencies
 RUN echo "\n${CYAN}INSTALL DEV DEPENDENCIES${CLEAR}"; \

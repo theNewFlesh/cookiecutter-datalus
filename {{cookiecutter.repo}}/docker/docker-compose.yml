@@ -25,8 +25,10 @@ services:
       - ./config/jupyter:/home/ubuntu/.jupyter
       - ./config/zshrc:/home/ubuntu/.zshrc
       - ${HOST_SSH_DIR:-~/.ssh}:/home/ubuntu/.ssh:ro
+{%- if cc.include_ai == "yes" %}
       - ${HOST_CLAUDE_CONFIG_DIR:-~/.claude}:/home/ubuntu/.claude
       - ${HOST_CODEX_CONFIG_DIR:-~/.codex}:/home/ubuntu/.codex
+{%- endif %}
       - vscode:/vscode
 {%- if cc.repo_type == 'dash' %}
       - ../artifacts:/tmp/dash_artifacts

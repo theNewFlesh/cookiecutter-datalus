@@ -18,7 +18,9 @@
                 "terminal.integrated.cwd": "/home/ubuntu/${localWorkspaceFolderBasename}"
             },
             "extensions": [
+{%- if cc.include_ai == "yes" %}
                 "anthropic.claude-code",
+{%- endif %}
                 "arturock.gitstash",
                 "be5invis.toml",
                 "bibhasdn.unique-lines",
@@ -49,7 +51,6 @@
                 "ms-vscode.sublime-keybindings",
                 "ms-vscode.test-adapter-converter",
                 "ohmnivore.twospacefourspace",
-                "openai.chatgpt",
                 "sanaajani.taskrunnercode",
                 "shd101wyy.markdown-preview-enhanced",
                 "the-new-flesh.henanigans",

@@ -2,6 +2,7 @@
 {
     "repo": "{{ cc.repo }}",
     "repo_type": "{{ cc.repo_type }}",
+    "include_ai": "{{ cc.include_ai }}",
     "include_gcc": "{{ cc.include_gcc }}",
     "include_helm": "{{ cc.include_helm }}",
     "include_mkdocs": "{{ cc.include_mkdocs }}",

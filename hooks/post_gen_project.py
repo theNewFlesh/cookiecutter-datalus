@@ -13,6 +13,7 @@ def main():
     repo = config['repo']
     repo_ = re.sub('-', '_', repo)
     rtype = config['repo_type']
+    ai = config['include_ai']
     cli = config['include_prod_cli']
     mkdocs = config['include_mkdocs']
     helm = config['include_helm']
@@ -29,6 +30,9 @@ def main():
         shutil.rmtree('artifacts')
         shutil.rmtree('templates')
         os.remove('python/conftest.py')
+
+    if ai == 'no':
+        os.remove('CLAUDE.md')
 
     if cli == 'no':
         os.remove('python/' + repo_ + '/command.py')
