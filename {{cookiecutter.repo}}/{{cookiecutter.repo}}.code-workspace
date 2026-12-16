@@ -19,7 +19,6 @@
         "python.testing.pytestArgs": ["-c=docker/config/pyproject.toml"],
         "python.testing.pytestEnabled": true,
         "python.testing.unittestEnabled": false,
-        "pythonTestExplorer.testFramework": "pytest",
         "[python]": {
             "editor.defaultFormatter": "charliermarsh.ruff"
         },
@@ -31,7 +30,6 @@
         "ruff.enable": true,
         "terminal.integrated.defaultProfile.linux": "zsh",
         "terminal.integrated.defaultProfile.osx": "zsh",
-        "testExplorer.codeLens": true,
         "better-todo-tree.filtering.excludeGlobs": [
             "**/docs/**/*.*",
             "**/public/**/*.*",
