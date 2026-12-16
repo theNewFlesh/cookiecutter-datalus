@@ -40,6 +40,7 @@ export SPHINX_DIR="$REPO_DIR/sphinx"
 export TEST_MAX_PROCS=16
 export TEST_PROCS="auto"
 export TEST_VERBOSITY=0
+export UV_LINK_MODE=copy
 export VSCODE_SERVER="$HOME/.vscode-server/bin/*/bin/code-server"
 alias cp=cp  # "cp -i" default alias asks you if you want to clobber files
 alias rolling-pin="/home/ubuntu/.local/bin/rolling-pin"
@@ -155,6 +156,10 @@ _x_gen_pdm_files () {
 
     # .pdm-python
     _x_env_get_python $1 $2 > $PDM_DIR/.pdm-python;
+
+    # global pdm config (these items are ignored in project pdm.toml)
+    pdm config cache_dir "$PDM_DIR/cache";
+    pdm config venv.location "$PDM_DIR/envs";
 
     # pdm.toml
     rolling-pin toml $CONFIG_DIR/pdm.toml \
@@ -789,6 +794,22 @@ x_test_dev () {
         $REPO_SUBPACKAGE;
 }
 
+x_test_file () {
+    # Run test on given file
+    # args: python file, regex=''
+    x_env_activate_dev;
+    echo "${CYAN2}TESTING $1${CLEAR}\n";
+    cd $REPO_DIR;
+    pytest \
+        --config-file $CONFIG_DIR/pyproject.toml \
+        --maxprocesses $TEST_MAX_PROCS \
+        --numprocesses $TEST_PROCS \
+        --verbosity $TEST_VERBOSITY \
+        --durations 20 \
+        "$1" ${2:+-k} ${2:+"$2"};
+    cd $REPO_DIR;
+}
+
 x_test_fast () {
     # Test all code excepts tests marked with SKIP_SLOW_TESTS decorator
     x_env_activate_dev;
@@ -961,6 +982,6 @@ x_vscode_reinstall_extensions () {
     cat $REPO_DIR/.devcontainer.json \
         | jq '.customizations.vscode.extensions[]' \
         | sed 's/"//g' \
-        | parallel "$VSCODE_SERVER --install-extension {}";
+        | parallel -j 1 "$VSCODE_SERVER --install-extension {}";
 }
 {%- endraw %}
