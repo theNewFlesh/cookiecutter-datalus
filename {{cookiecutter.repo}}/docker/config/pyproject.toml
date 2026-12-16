@@ -70,9 +70,11 @@ documentation = "https://{{cc.git_user}}.bitbucket.io/docs/{{cc.repo}}"
 
 [tool.pdm.dev-dependencies]
 lab = [
-    "jupyterlab-git>=0.39.3",
-    "jupyterlab-henanigans>=0.2.2",
     "jupyterlab",
+    "jupyterlab-git>=0.39.3",
+    "jupyterlab-henanigans>=0.4.4",
+    "jupyterlab-lsp>=5.3.0",
+    "pyrefly>=1.5.3",
 ]
 dev = [
 {%- if cc.include_mkdocs == 'yes' %}

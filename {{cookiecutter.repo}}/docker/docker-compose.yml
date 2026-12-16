@@ -23,6 +23,7 @@ services:
     volumes:
       - ../:/home/ubuntu/{{cc.repo}}
       - ./config/jupyter:/home/ubuntu/.jupyter
+      - ./config/ipython:/home/ubuntu/.ipython
       - ./config/zshrc:/home/ubuntu/.zshrc
       - ${HOST_SSH_DIR:-~/.ssh}:/home/ubuntu/.ssh:ro
 {%- if cc.include_ai == "yes" %}
