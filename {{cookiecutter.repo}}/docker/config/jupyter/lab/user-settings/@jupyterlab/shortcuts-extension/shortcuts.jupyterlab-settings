@@ -45,6 +45,28 @@
             "keys": ["Accel F"],
             "selector": ".jp-mod-searchable",
             "disabled": true
+        },
+        {
+            "command": "lsp:jump-to-definition",
+            "selector": ".jp-Notebook .jp-CodeCell",
+            "keys": ["Cmd B"],
+            "disabled": true
+        },
+        {
+            "command": "lsp:jump-to-definition",
+            "selector": ".jp-Notebook .jp-CodeCell",
+            "keys": ["Ctrl `"]
+        },
+        {
+            "command": "lsp:jump-to-definition",
+            "selector": ".jp-FileEditor",
+            "keys": ["Cmd B"],
+            "disabled": true
+        },
+        {
+            "command": "lsp:jump-to-definition",
+            "selector": ".jp-FileEditor",
+            "keys": ["Ctrl `"]
         }
     ]
 }
