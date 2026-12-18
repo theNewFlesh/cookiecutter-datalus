@@ -38,7 +38,10 @@
             "zsh": {"path": "/bin/zsh"}
         },
         "search.exclude": {
+            "**/.git": true,
+            "**/dev.lock": true,
             "**/docs": true,
+            "**/prod.lock": true,
             "**/public": true,
         },
 {%- endraw %}
