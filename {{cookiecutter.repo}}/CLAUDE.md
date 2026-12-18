@@ -1,6 +1,7 @@
 # Repository Structure
 This is a repo templated from https://github.com/theNewFlesh/cookiecutter-datalus
-It comes with a suite of developer tools defined in docker/scripts/x_tools.sh
+It comes with a suite of developer tools defined in @docker/scripts/x_tools.sh
+Read @README.md to get a full list of all avaialble x_tools.
 
 The docker container you are running in has PDM installed and a virtual dev
 environment which you need to run code against.`x_env_activate_dev` activates
