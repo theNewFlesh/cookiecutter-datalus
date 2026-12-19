@@ -13,6 +13,8 @@ with the exception of testing. All `x_tools` commands are found in the
 useful for running a restricted set of tests, but you may need more control.
 `x_tools` are general development tools and should be used as such.
 
+You are never allowed to merge anything into the branches `master` or `prod`.
+
 # Python Development
 - Avoid nested comprehensions (list, dict, set, etc) and comprehensions that are
   long to read
