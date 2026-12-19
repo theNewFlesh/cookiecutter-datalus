@@ -13,7 +13,6 @@ export REPO="{{cc.repo}}"
 export REPO_DIR="$HOME/$REPO"
 export REPO_SNAKE_CASE=`echo $REPO | sed 's/-/_/g'`
 export REPO_SUBPACKAGE="$REPO_DIR/python/$REPO_SNAKE_CASE"
-export REPO_COMMAND_FILE="$REPO_SUBPACKAGE/command.py"
 export BUILD_DIR="$HOME/build"
 export CONFIG_DIR="$REPO_DIR/docker/config"
 {%- if cc.git_host == 'gitlab' %}
